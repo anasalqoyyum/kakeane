@@ -26,6 +26,11 @@ export const projects: Project[] = [
 
 export const activeProjects: Project[] = [
   {
+    name: 'yabai-bar',
+    desc: 'Native macOS menu-bar workspace indicator for yabai. Shows the full workspace group in one status item, keeps empty spaces visible, and routes workspace focus back to yabai without needing Accessibility, Screen Recording, or Input Monitoring permission.',
+    source: 'https://github.com/anasalqoyyum/yabai-bar',
+  },
+  {
     name: 'pi-dalamud',
     desc: 'A Dalamud plugin and local bridge for talking to a Pi coding agent from Final Fantasy XIV.',
     source: 'https://github.com/anasalqoyyum/pi-dalamud',
