@@ -1,9 +1,48 @@
-export interface Project {
+import type { ImageMetadata } from 'astro'
+import adventIcon from '../assets/icons/advent.svg'
+import aiDrewIcon from '../assets/icons/ai-drew.png'
+import bMufarIcon from '../assets/icons/b-mufar.png'
+import deadSimpleNotesIcon from '../assets/icons/dead-simple-notes.png'
+import ecoBotIcon from '../assets/icons/eco-bot.svg'
+import ecoPdfyIcon from '../assets/icons/eco-pdfy.svg'
+import emojiGardenIcon from '../assets/icons/emoji-garden.svg'
+import folioIcon from '../assets/icons/folio.svg'
+import hikariIcon from '../assets/icons/hikari.png'
+import inoriPrayerIcon from '../assets/icons/inori-prayer.png'
+import konasuteAutoscenerIcon from '../assets/icons/konasute-autoscener.svg'
+import lazybbIcon from '../assets/icons/lazybb.svg'
+import msrArchiverIcon from '../assets/icons/msr-archiver.svg'
+import nullazyBotIcon from '../assets/icons/nullazy-bot.svg'
+import parabolicaIcon from '../assets/icons/parabolica.svg'
+import photosGalleryIcon from '../assets/icons/photos-gallery.svg'
+import photosSaverIcon from '../assets/icons/photos-saver.svg'
+import piIcon from '../assets/icons/pi.svg'
+import piKenariIcon from '../assets/icons/pi-kenari.svg'
+import raindropIcon from '../assets/icons/raindrop.svg'
+import rainfallIcon from '../assets/icons/rainfall.svg'
+import rosecrIcon from '../assets/icons/rosecr.svg'
+import socGenIcon from '../assets/icons/soc-gen.svg'
+import stragglersIcon from '../assets/icons/stragglers.png'
+import vaultwardenIcon from '../assets/icons/vaultwarden.svg'
+import vdeskBarIcon from '../assets/icons/vdesk-bar.svg'
+import vdeskWmIcon from '../assets/icons/vdesk-wm.svg'
+import vicinaeIcon from '../assets/icons/vicinae.png'
+import witcherIcon from '../assets/icons/witcher.svg'
+import workstationIcon from '../assets/icons/workstation.svg'
+import yabaiBarIcon from '../assets/icons/yabai-bar.svg'
+
+interface ProjectBase {
   name: string
-  desc: string
-  url?: string
-  source?: string
+  note: string
+  icon: ImageMetadata
+  color: string
 }
+
+export type Project = ProjectBase &
+  (
+    | { url: string; source?: string; sourceLabel?: string }
+    | { url?: undefined; source: string }
+  )
 
 export const projectGroups: {
   id: string
@@ -16,42 +55,58 @@ export const projectGroups: {
     projects: [
       {
         name: 'Folio',
-        desc: 'Publish HTML or Markdown through the CLI or an MCP agent. Share a snapshot or a live link that expires after a set number of views.',
+        note: 'publish HTML or Markdown from an agent',
+        icon: folioIcon,
+        color: '#ffffff',
         source: 'https://github.com/anasalqoyyum/folio',
       },
       {
         name: 'pi-durable-subagents',
-        desc: 'Run Pi agents in the background, steer them from the terminal, and recover their results after a restart.',
+        note: 'Pi agents that survive a restart',
+        icon: piIcon,
+        color: '#f2a0b8',
         source: 'https://github.com/anasalqoyyum/pi-durable-subagents',
       },
       {
         name: 'eco-bot',
-        desc: 'Start a T3 Code session on one of my machines from Slack. Replies in the same thread go back to the agent.',
+        note: 'coding sessions started from Slack',
+        icon: ecoBotIcon,
+        color: '#7fce8c',
         source: 'https://github.com/anasalqoyyum/eco-bot',
       },
       {
         name: 'pi-kenari',
-        desc: 'Adds Kenari models to Pi. The extension checks the live catalog for models that support tool calls.',
+        note: 'Kenari models for the Pi coding agent',
+        icon: piKenariIcon,
+        color: '#f5d565',
         source: 'https://github.com/anasalqoyyum/pi-kenari',
       },
       {
         name: 'pi-dalamud',
-        desc: 'Talk to a local Pi coding agent in a Final Fantasy XIV chat window through a Dalamud plugin.',
+        note: 'a Pi agent in a Final Fantasy XIV chat',
+        icon: piIcon,
+        color: '#f2a0b8',
         source: 'https://github.com/anasalqoyyum/pi-dalamud',
       },
       {
         name: 'AI Drew',
-        desc: 'Select an element in a running web app and copy its component name, file path, and HTML into a prompt for a coding agent.',
+        note: 'copy a page element into an agent prompt',
+        icon: aiDrewIcon,
+        color: '#7ea2f7',
         source: 'https://github.com/anasalqoyyum/ai-drew-toolbar',
       },
       {
         name: 'lazybb',
-        desc: 'Browse Bitbucket Cloud repositories and preview open pull requests in the terminal.',
+        note: 'Bitbucket pull requests in the terminal',
+        icon: lazybbIcon,
+        color: '#7fa8ff',
         source: 'https://github.com/anasalqoyyum/lazy-bb',
       },
       {
         name: 'soc-gen',
-        desc: 'Experiments with normalizing logs and grouping similar events using Drain3 and sentence embeddings.',
+        note: 'log events, grouped by similarity',
+        icon: socGenIcon,
+        color: '#8fd3c8',
         source: 'https://github.com/anasalqoyyum/soc-gen',
       },
     ],
@@ -62,37 +117,51 @@ export const projectGroups: {
     projects: [
       {
         name: 'Stragglers',
-        desc: 'A PC tactics game where your soldiers are both your deck and your health. Lose an archer and you might lose your only ranged attack.',
+        note: 'a tactics game, your deck is your health',
+        icon: stragglersIcon,
+        color: '#ffc266',
         url: 'https://stragglers.anasalqoyyum.dev',
       },
       {
         name: 'Parabolica',
-        desc: 'A desktop music player I built in Rust. You can start playing an album while it indexes the rest of your library.',
+        note: 'a desktop music player in Rust',
+        icon: parabolicaIcon,
+        color: '#c1a6f5',
         source: 'https://github.com/anasalqoyyum/parabolica',
       },
       {
         name: 'rosecr',
-        desc: 'Reads Japanese or English text in a game window with local OCR. A Windows overlay shows the translation over the original text.',
+        note: 'translates game text right on the screen',
+        icon: rosecrIcon,
+        color: '#f58ba0',
         source: 'https://github.com/anasalqoyyum/rosecr',
       },
       {
         name: 'konasute-autoscener',
-        desc: 'Switches OBS scenes over WebSocket during Sound Voltex sessions on arcade cabinets and Konasute.',
+        note: 'switches OBS scenes for Sound Voltex',
+        icon: konasuteAutoscenerIcon,
+        color: '#ff8fd0',
         source: 'https://github.com/anasalqoyyum/konasute-autoscener',
       },
       {
         name: 'msr-archiver',
-        desc: 'Archives Arknights soundtracks with cover art, lyrics, and track metadata. FFmpeg converts the WAV files to FLAC.',
+        note: 'Arknights soundtracks, saved as FLAC',
+        icon: msrArchiverIcon,
+        color: '#b8c4d6',
         source: 'https://github.com/anasalqoyyum/msr-archiver',
       },
       {
         name: 'Hikari',
-        desc: 'A web interface for managing rhythm game profiles on an ARTEMiS server.',
+        note: 'rhythm game profiles on ARTEMiS',
+        icon: hikariIcon,
+        color: '#5fd35f',
         source: 'https://github.com/anasalqoyyum/hikari',
       },
       {
         name: 'The Witcher 3 Modern UI',
-        desc: 'A port of the Modern UI mods to The Witcher 3 Remastered, with tools to rebuild the mods.',
+        note: 'the Modern UI mods for the remaster',
+        icon: witcherIcon,
+        color: '#e0705f',
         source: 'https://github.com/anasalqoyyum/witcher3-modern-ui-remaster',
       },
     ],
@@ -103,37 +172,51 @@ export const projectGroups: {
     projects: [
       {
         name: 'Vicinae Screenshots',
-        desc: 'Find a screenshot by the words in it, then paste the image or the text. OCR runs on your machine.',
+        note: 'find a screenshot by the words in it',
+        icon: vicinaeIcon,
+        color: '#74c5ff',
         source: 'https://github.com/anasalqoyyum/vicinae-screenshot',
       },
       {
         name: 'vdesk-bar',
-        desc: 'Shows virtual desktops on the Windows 11 taskbar. Click a desktop to switch to it.',
+        note: 'virtual desktops on the Windows taskbar',
+        icon: vdeskBarIcon,
+        color: '#6cc4f0',
         source: 'https://github.com/anasalqoyyum/vdesk-bar',
       },
       {
         name: 'vdesk-wm',
-        desc: 'An experimental Windows 11 tiling window manager in Rust. It tracks Win32 events and splits the screen into a tree of tiles.',
+        note: 'a tiling window manager for Windows 11',
+        icon: vdeskWmIcon,
+        color: '#8fb4ff',
         source: 'https://github.com/anasalqoyyum/vdesk-wm',
       },
       {
         name: 'yabai-bar',
-        desc: 'Shows every yabai workspace in the macOS menu bar, including empty ones. Switch spaces without granting Accessibility or Screen Recording permissions.',
+        note: 'yabai workspaces in the macOS menu bar',
+        icon: yabaiBarIcon,
+        color: '#ffffff',
         source: 'https://github.com/anasalqoyyum/yabai-bar',
       },
       {
         name: 'raindrop-twitter',
-        desc: 'Saves posts you bookmark on X to a Raindrop.io collection in Firefox and Chromium browsers.',
+        note: 'X bookmarks, saved to Raindrop.io',
+        icon: raindropIcon,
+        color: '#5fb8ff',
         source: 'https://github.com/anasalqoyyum/raindrop-twitter',
       },
       {
         name: 'Save to Google Photos',
-        desc: 'Right-click an image in your browser to save the original file and its source URL to Google Photos.',
+        note: 'right-click an image to save it there',
+        icon: photosSaverIcon,
+        color: '#f7b955',
         source: 'https://github.com/anasalqoyyum/photos-saver',
       },
       {
         name: 'Workstation setup',
-        desc: 'My Ansible playbooks install the tools and configuration I use on macOS and Linux.',
+        note: 'Ansible playbooks for macOS and Linux',
+        icon: workstationIcon,
+        color: '#e59866',
         source: 'https://github.com/anasalqoyyum/ansible',
       },
     ],
@@ -144,56 +227,77 @@ export const projectGroups: {
     projects: [
       {
         name: 'Dead Simple Notes',
-        desc: 'A Markdown notebook for quick notes.',
+        note: 'a Markdown notebook for quick notes',
+        icon: deadSimpleNotesIcon,
+        color: '#ffc94d',
         url: 'https://note.anasalqoyyum.dev',
         source: 'https://github.com/anasalqoyyum/notes',
       },
       {
         name: 'eco-pdfy',
-        desc: 'Merge and compress PDFs in your browser. The files stay on your device.',
+        note: 'merge and compress PDFs in the browser',
+        icon: ecoPdfyIcon,
+        color: '#f28b82',
         source: 'https://github.com/anasalqoyyum/eco-pdfy',
       },
       {
         name: 'Emoji Garden',
-        desc: 'A shared canvas where people place emoji on a million squares. WebSockets send each change to everyone on the canvas.',
+        note: 'place emoji on a million shared squares',
+        icon: emojiGardenIcon,
+        color: '#ffd34d',
         source: 'https://github.com/anasalqoyyum/emoji-garden',
       },
       {
         name: 'B-Mufar',
-        desc: 'A memory and quiz game built with React Native.',
+        note: 'a memory and quiz game',
+        icon: bMufarIcon,
+        color: '#3fe0ee',
         source: 'https://github.com/anasalqoyyum/b-mufar',
       },
       {
         name: 'Inori Prayer',
-        desc: 'An Indonesian collection of 25 hadith about women, with sources and notes on authenticity.',
+        note: '25 hadith about women, in Indonesian',
+        icon: inoriPrayerIcon,
+        color: '#ff7fd6',
         url: 'https://hadits.anasalqoyyum.dev',
         source: 'https://github.com/anasalqoyyum/inori-prayer',
       },
       {
         name: 'Photos Gallery',
-        desc: 'Browse photo albums by user and save individual photos as favorites.',
+        note: 'photo albums by user, with favorites',
+        icon: photosGalleryIcon,
+        color: '#d9a6f0',
         source: 'https://github.com/anasalqoyyum/photos-gallery',
       },
       {
         name: 'Central Java rainfall map',
-        desc: 'A map of rainfall across Central Java.',
+        note: 'how much it rains across the province',
+        icon: rainfallIcon,
+        color: '#79b8e8',
         source: 'https://github.com/anasalqoyyum/peta-jawa-tengah',
       },
       {
         name: 'Advent of Code',
-        desc: 'My solutions to the annual programming puzzles.',
+        note: 'my solutions to the yearly puzzles',
+        icon: adventIcon,
+        color: '#7ccf7c',
         source: 'https://github.com/anasalqoyyum/advent',
       },
       {
         name: 'nullazy-bot',
-        desc: 'An experiment in building a Discord bot.',
+        note: 'an experiment in building a Discord bot',
+        icon: nullazyBotIcon,
+        color: '#98a2ff',
         source: 'https://github.com/anasalqoyyum/nullazy-bot',
       },
       {
         name: 'Vaultwarden on Google Cloud',
-        desc: 'I deployed Vaultwarden on Google Cloud to try serverless hosting for a Bitwarden-compatible password manager.',
+        note: 'a password manager, hosted serverless',
+        icon: vaultwardenIcon,
+        color: '#b9d0e8',
         url: 'https://vault.anasalqoyyum.dev',
         source: 'https://github.com/dani-garcia/vaultwarden',
+        sourceLabel: 'upstream',
       },
     ],
   },

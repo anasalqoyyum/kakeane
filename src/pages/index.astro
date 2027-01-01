@@ -1,11 +1,147 @@
 ---
-import { HomePage } from '../components/Homepage'
+import githubIcon from '../assets/icons/github.svg'
+import kakekaneIcon from '../assets/icons/kakekane.png'
+import portraitIcon from '../assets/icons/portrait.png'
+import FortuneCow from '../components/FortuneCow.astro'
+import IconLink from '../components/IconLink.astro'
+import { projectGroups } from '../constants/Projects'
 import Layout from '../layouts/Layout.astro'
-import fortuneJSON from '../constants/fortune-cookie.json'
-
-const randomNumber = Math.floor(Math.random() * fortuneJSON.length)
 ---
 
 <Layout>
-  <HomePage client:load ran={randomNumber} />
+  <header>
+    <IconLink
+      href="https://anasalqoyyum.dev"
+      label="Anas Alqoyyum"
+      icon={portraitIcon}
+      newTab={false}
+    />
+    <span class="quiet recede" aria-hidden="true">/</span>
+    <h1 class="recede">
+      <img src={kakekaneIcon.src} width="16" height="16" alt="" />Kakekane
+    </h1>
+  </header>
+
+  <p class="intro quiet recede">
+    A playground for tools, experiments, and whatever seems interesting enough
+    to build. <span>"Kakekane" means disappointment.</span>
+  </p>
+
+  {
+    projectGroups.map((group) => (
+      <section aria-labelledby={group.id}>
+        <h2 id={group.id} class="quiet recede">
+          {group.title}
+        </h2>
+        <ul>
+          {group.projects.map((project) => (
+            <li>
+              <IconLink
+                href={project.url ?? project.source}
+                label={project.name}
+                note={project.note}
+                icon={project.icon}
+                color={project.color}
+              />
+              {project.url && project.source && (
+                <a
+                  class="link source"
+                  href={project.source}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={`${project.name} ${project.sourceLabel ?? 'source'}`}
+                >
+                  {project.sourceLabel ?? 'source'}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <div>
+    <IconLink
+      href="https://github.com/anasalqoyyum?tab=repositories"
+      label="all repositories"
+      icon={githubIcon}
+      quiet
+    />
+  </div>
+
+  <div>
+    <FortuneCow />
+  </div>
 </Layout>
+
+<style>
+  header {
+    display: flex;
+    margin-bottom: 0.625em;
+    gap: 1ch;
+    white-space: nowrap;
+  }
+
+  h1 {
+    display: inline-flex;
+    align-items: baseline;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  h1 img {
+    width: 1em;
+    height: 1em;
+    margin-right: 0.45em;
+    translate: 0 0.13em;
+  }
+
+  .intro {
+    text-wrap: balance;
+  }
+
+  .intro span {
+    display: block;
+  }
+
+  section + section {
+    margin-top: 0.25em;
+  }
+
+  h2 {
+    margin-bottom: 0.375em;
+  }
+
+  li {
+    display: flex;
+    align-items: last baseline;
+    gap: 0 1.5ch;
+  }
+
+  .source {
+    color: var(--accent);
+    font-family: var(--font-kinky);
+  }
+
+  .source:hover {
+    color: #fff;
+  }
+
+  @media (max-width: 47.5rem) {
+    ul {
+      display: grid;
+      gap: 0.75em;
+    }
+
+    h2 {
+      margin-bottom: 0.625em;
+    }
+
+    li {
+      align-items: baseline;
+      justify-content: space-between;
+      column-gap: 1ch;
+    }
+  }
+</style>
