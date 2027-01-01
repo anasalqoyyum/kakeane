@@ -31,7 +31,7 @@ const {
 >
   <span class="lead">
     <span class="slot">
-      <img src={icon.src} width="16" height="16" alt="" />
+      <img src={icon.src} width="16" height="16" alt="" loading="lazy" />
     </span>
     <span class="label">{label}</span>
   </span>
@@ -80,6 +80,13 @@ const {
     transition:
       transform 200ms ease-out,
       opacity 120ms;
+  }
+
+  /* With lazy loading, a hidden icon is never downloaded. */
+  @media (hover: none) {
+    .slot {
+      display: none;
+    }
   }
 
   .label,
