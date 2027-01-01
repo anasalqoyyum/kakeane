@@ -1,0 +1,119 @@
+<p class="sr-only" role="status" data-fortune></p>
+
+<button class="cow link quiet" type="button">
+  <pre aria-hidden="true"><code><span data-bubble></span>        \   ^__^
+         \  (<span class="calm">oo</span><span class="happy">^^</span>)\_______
+            (__)\       )\/
+                ||----w |
+                ||     ||</code></pre>
+  <span class="more">another fortune</span>
+</button>
+
+<script>
+  import fortunes from '../constants/fortune-cookie.json'
+  import { wrapText } from '../utils/wrap-text'
+
+  const cow = document.querySelector('.cow')
+  const bubble = document.querySelector('[data-bubble]')
+  const status = document.querySelector('[data-fortune]')
+  const narrow = matchMedia('(max-width: 47.5rem)')
+  let current = -1
+
+  const draw = () => {
+    if (!bubble || !status) return
+
+    const lines = wrapText(fortunes[current], narrow.matches ? 24 : 46)
+    const width = Math.max(...lines.map((line) => line.length))
+    const border = `+${'-'.repeat(width + 2)}+\n`
+
+    bubble.replaceChildren(
+      border,
+      ...lines.flatMap((line) => {
+        const text = document.createElement('span')
+        text.className = 'say'
+        text.textContent = line.padEnd(width)
+        return ['| ', text, ' |\n']
+      }),
+      border,
+    )
+    status.textContent = fortunes[current]
+  }
+
+  const next = () => {
+    const step = 1 + Math.floor(Math.random() * (fortunes.length - 1))
+    current =
+      current < 0
+        ? Math.floor(Math.random() * fortunes.length)
+        : (current + step) % fortunes.length
+    draw()
+  }
+
+  cow?.addEventListener('click', next)
+  narrow.addEventListener('change', draw)
+  next()
+</script>
+
+<style>
+  .cow {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  /* Holds the longest fortune, so the cow stays put when the text changes. */
+  pre {
+    display: grid;
+    min-height: 12.5em;
+    align-content: end;
+    line-height: 1.25;
+  }
+
+  code {
+    font-family: var(--font-mono);
+  }
+
+  pre,
+  .more,
+  .cow :global(.say) {
+    transition: color 160ms;
+  }
+
+  .happy {
+    display: none;
+  }
+
+  .more {
+    display: block;
+    margin-top: 0.8em;
+  }
+
+  .cow:is(:hover, :focus-visible) pre {
+    color: var(--text-prose);
+  }
+
+  .cow:is(:hover, :focus-visible) .more,
+  .cow:is(:hover, :focus-visible) :global(.say) {
+    color: var(--accent);
+  }
+
+  .cow:is(:hover, :focus-visible) .calm {
+    display: none;
+  }
+
+  .cow:is(:hover, :focus-visible) .happy {
+    display: inline;
+  }
+
+  @media (max-width: 47.5rem) {
+    pre {
+      min-height: 15em;
+    }
+  }
+</style>
