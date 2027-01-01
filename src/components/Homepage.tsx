@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import fortunes from '../constants/fortune-cookie.json'
-import { activeProjects, projects } from '../constants/Projects'
 import type { Project } from '../constants/Projects'
+import { projectGroups } from '../constants/Projects'
 
 interface Props {
   ran: number
@@ -28,7 +28,7 @@ function generateCowsay(text: string): string {
 
   if (currentLine) lines.push(currentLine)
 
-  const maxLen = Math.max(...lines.map(line => line.length))
+  const maxLen = Math.max(...lines.map((line) => line.length))
   const bar = `+${'-'.repeat(maxLen + 2)}+`
   const rows = [bar]
 
@@ -48,7 +48,7 @@ function generateCowsay(text: string): string {
 
 const ProjectList = ({ items }: ProjectListProps) => (
   <ul className="project-list">
-    {items.map(project => (
+    {items.map((project) => (
       <li className="project-entry" key={project.name}>
         <div>
           <h3 className="project-name">{project.name}</h3>
@@ -105,25 +105,18 @@ export const HomePage = ({ ran }: Props) => {
         </p>
       </header>
 
-      <section
-        className="kakeane-section"
-        aria-labelledby="active-projects-heading"
-      >
-        <h2 id="active-projects-heading" className="terminal-label">
-          Active projects
-        </h2>
-        <ProjectList items={activeProjects} />
-      </section>
-
-      <section
-        className="kakeane-section"
-        aria-labelledby="archived-projects-heading"
-      >
-        <h2 id="archived-projects-heading" className="terminal-label">
-          Archived projects
-        </h2>
-        <ProjectList items={projects} />
-      </section>
+      {projectGroups.map((group) => (
+        <section
+          key={group.id}
+          className="kakeane-section"
+          aria-labelledby={group.id}
+        >
+          <h2 id={group.id} className="terminal-label">
+            {group.title}
+          </h2>
+          <ProjectList items={group.projects} />
+        </section>
+      ))}
 
       <section className="kakeane-section" aria-labelledby="more-heading">
         <h2 id="more-heading" className="terminal-label">
